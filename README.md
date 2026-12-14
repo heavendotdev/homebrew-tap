@@ -15,12 +15,16 @@ hvn auth login
 Start a Linux sandbox and open a shell.
 
 ```sh
-hvn sandbox create
+hvn sandbox create small
 ```
 
-The default size is `linux50`. To start a larger sandbox, use `hvn sandbox create --size linux100`. See [sizes and prices](https://runtime.heaven.dev/docs/spending#prices).
+Small is the default. Choose `medium` or `large` for more CPU, memory and disk. See [sizes and prices](https://runtime.heaven.dev/docs/spending#prices).
 
 Billing continues after you exit the shell. Stop the sandbox in the [dashboard](https://runtime.heaven.dev/projects) or let it reach the time limit.
+
+## Advanced usage
+
+To run virtual machines inside a sandbox, use `hvn sandbox create nested` or add `nested` after a size, as in `hvn sandbox create medium nested`. This costs the same. In this mode, Stop saves files and ends running programs. Pause is unavailable.
 
 ## Updates
 
