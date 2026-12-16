@@ -15,12 +15,12 @@ hvn auth login
 Start a Linux sandbox and open a shell.
 
 ```sh
-hvn sandbox create small
+hvn sandbox create --seconds 60
 ```
 
-Small is the default. Choose `medium` or `large` for more CPU, memory and disk. See [sizes and prices](https://runtime.heaven.dev/docs/spending#prices).
+The default is Medium (4 vCPUs, 8 GiB RAM, 50 GiB disk). Choose `small` for 2 vCPUs, 4 GiB RAM and 25 GiB disk, or `large` for 8 vCPUs, 16 GiB RAM and 100 GiB disk. See [sizes and prices](https://runtime.heaven.dev/docs/spending#prices).
 
-Billing continues after you exit the shell. Stop the sandbox in the [dashboard](https://runtime.heaven.dev/projects) or let it reach the time limit.
+Billing continues after you exit the shell. Stop the sandbox in the [dashboard](https://runtime.heaven.dev/projects) or let it reach the one-minute limit in this example.
 
 ## Advanced usage
 
