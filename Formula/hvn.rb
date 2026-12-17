@@ -1,6 +1,6 @@
 class Hvn < Formula
-  desc "Run Linux sandboxes on Heaven Runtime"
-  homepage "https://runtime.heaven.dev/docs/cli"
+  desc "Run Linux sandboxes on Heaven"
+  homepage "https://heaven.dev/docs/cli"
   version "2026.12.17"
 
   on_macos do
