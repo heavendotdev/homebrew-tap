@@ -1,27 +1,27 @@
 class Hvn < Formula
   desc "Run Linux sandboxes on Heaven"
   homepage "https://heaven.dev/docs/cli"
-  version "2026.12.18"
+  version "2026.12.22"
 
   on_macos do
     on_arm do
-      url "https://github.com/heavendotdev/homebrew-tap/releases/download/v2026.12.18/hvn-2026.12.18-darwin-arm64.tar.gz"
-      sha256 "fceca7992c5012910e3be96263f5ab75d1c3e8e809d20804166647269d6d3e9c"
+      url "https://github.com/heavendotdev/homebrew-tap/releases/download/v2026.12.22/hvn-2026.12.22-darwin-arm64.tar.gz"
+      sha256 "5dbb15e5f82cabbde45cb25197c18c57dcd3272e16c87e6a857016a5b87c3710"
     end
     on_intel do
-      url "https://github.com/heavendotdev/homebrew-tap/releases/download/v2026.12.18/hvn-2026.12.18-darwin-amd64.tar.gz"
-      sha256 "62390a9df4d999dad2ea71ffb1d5d48264bde3d2601d70ec17a7500f990ce19b"
+      url "https://github.com/heavendotdev/homebrew-tap/releases/download/v2026.12.22/hvn-2026.12.22-darwin-amd64.tar.gz"
+      sha256 "69961f9e405c4ebd0f7ad8eeb2202eba02135a12108a7519c1587d0a377b0f54"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/heavendotdev/homebrew-tap/releases/download/v2026.12.18/hvn-2026.12.18-linux-arm64.tar.gz"
-      sha256 "4367ffbc847b682163a7962ea5574fb0481078700f959d7f72fefd004441cc6d"
+      url "https://github.com/heavendotdev/homebrew-tap/releases/download/v2026.12.22/hvn-2026.12.22-linux-arm64.tar.gz"
+      sha256 "8520f7d1fc03850052ed2c1706e65b89ba561b32e222584050f452f52538ddbb"
     end
     on_intel do
-      url "https://github.com/heavendotdev/homebrew-tap/releases/download/v2026.12.18/hvn-2026.12.18-linux-amd64.tar.gz"
-      sha256 "e283bccdca364173e109a953c6ddab496e012950e1ea1627ea3172eb6b428380"
+      url "https://github.com/heavendotdev/homebrew-tap/releases/download/v2026.12.22/hvn-2026.12.22-linux-amd64.tar.gz"
+      sha256 "bcd1e0ef9757c4dcd3849f6e4ada372c8f3250a6ec6a292a99d7c26458b80ebc"
     end
   end
 
@@ -31,6 +31,6 @@ class Hvn < Formula
 
   test do
     assert_match "hvn #{version}", shell_output("#{bin}/hvn --version")
-    assert_match "hvn sandbox create small nested", shell_output("#{bin}/hvn sandbox create --help")
+    assert_match "hvn sandbox create large nested", shell_output("#{bin}/hvn sandbox create --help")
   end
 end
