@@ -1,0 +1,52 @@
+# Publishes hvn to npm when main's formula names a version npm lacks: the
+# package that Heaven's release put beside the archives of that version.
+# This file comes from Heaven's own repository: a change made here is
+# replaced by the next release.
+name: publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write # npm's trusted publishing
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - id: version
+        run: |
+          version=$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/hvn.rb)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$(npm view "@heavendotdev/cli@$version" version 2>/dev/null)" = "$version" ]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          fi
+      # Moving a tag with trusted publishing needs npm 11.21.
+      - run: npm install -g npm@11
+      - if: steps.version.outputs.published != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          # Provenance would say that hvn was built here.
+          NPM_CONFIG_PROVENANCE: "false"
+        run: |
+          gh release download "v$VERSION" --pattern "heavendotdev-cli-$VERSION.tgz"
+          npm publish "./heavendotdev-cli-$VERSION.tgz" --access public --ignore-scripts --tag next
+      # npm lists a version minutes before its file can be downloaded, so
+      # latest moves only once the file is there.
+      - name: Make it the latest
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          curl -sSfo /dev/null --retry 90 --retry-delay 10 --retry-all-errors \
+            "https://registry.npmjs.org/@heavendotdev/cli/-/cli-$VERSION.tgz"
+          npm dist-tag add "@heavendotdev/cli@$VERSION" latest
+          npm dist-tag rm @heavendotdev/cli next || true
