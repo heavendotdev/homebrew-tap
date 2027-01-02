@@ -1,27 +1,27 @@
 class Hvn < Formula
   desc "Run Linux sandboxes on Heaven"
   homepage "https://heaven.dev/docs/cli"
-  version "2026.12.30"
+  version "2027.1.2"
 
   on_macos do
     on_arm do
-      url "https://github.com/heavendotdev/homebrew-tap/releases/download/v2026.12.30/hvn-2026.12.30-darwin-arm64.tar.gz"
-      sha256 "7ddfbb7c2afbf07263c46720ea52da0b86d53ae2c79244d33b60694c8f00009d"
+      url "https://github.com/heavendotdev/homebrew-tap/releases/download/v2027.1.2/hvn-2027.1.2-darwin-arm64.tar.gz"
+      sha256 "83879e581bc27187fb196a4e619a585a131cf3db336dd921eb0f58f1e00a8cf2"
     end
     on_intel do
-      url "https://github.com/heavendotdev/homebrew-tap/releases/download/v2026.12.30/hvn-2026.12.30-darwin-amd64.tar.gz"
-      sha256 "44bb2607168d8fa01aa2ce3a22b056dd31f90bd416318e3c67032a1f941ed7e4"
+      url "https://github.com/heavendotdev/homebrew-tap/releases/download/v2027.1.2/hvn-2027.1.2-darwin-amd64.tar.gz"
+      sha256 "30425637a43583d72ed7903e59b560adb4ce4f19a2b4872c31169d291d334f8d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/heavendotdev/homebrew-tap/releases/download/v2026.12.30/hvn-2026.12.30-linux-arm64.tar.gz"
-      sha256 "62cf73fa37a5731d48d7683cbc3c0e6e527bad6409954c0e7020a79d73638aa6"
+      url "https://github.com/heavendotdev/homebrew-tap/releases/download/v2027.1.2/hvn-2027.1.2-linux-arm64.tar.gz"
+      sha256 "8f5fe1cd5241191ecd9b546cce5ec1ba08e2eb5e3dce7422e5e8556e3a10ef02"
     end
     on_intel do
-      url "https://github.com/heavendotdev/homebrew-tap/releases/download/v2026.12.30/hvn-2026.12.30-linux-amd64.tar.gz"
-      sha256 "7183e3941636bf59a4f92ec1277372c83f96d533c58a56fa2bdf1f0ed50dd09b"
+      url "https://github.com/heavendotdev/homebrew-tap/releases/download/v2027.1.2/hvn-2027.1.2-linux-amd64.tar.gz"
+      sha256 "360d7d25a682f5aaf6da8e3361152b63095ea084006611185e0a92a617b3fcf4"
     end
   end
 
